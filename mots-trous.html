@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mots à Trous : Retrouvez les Lettres Manquantes (*o*e)</title>
+<meta name="description" content="Résolvez les mots à trous du type *o*e : tous les mots du dictionnaire correspondants, plus un générateur de mot aléatoire masqué à deviner avec révélation.">
+<link rel="canonical" href="https://gaffari6.github.io/anagramme-francais/mots-trous.html">
+<meta property="og:title" content="Générateur de Mots à Trous Gratuit">
+<meta property="og:description" content="Entrez un modèle avec * ou _ et retrouvez tous les mots correspondants. Jeu du mot aléatoire inclus.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Mots à trous",
+  "url":"https://gaffari6.github.io/anagramme-francais/mots-trous.html",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧩</span> Anagramme.fr</a>
+    <nav class="main">
+      <a href="index.html">Déchiffreur</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Mots à trous</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Mots à <em>Trous</em></h1>
+    <p class="lead">Comme les mots fléchés : un modèle du type <strong>*o*e</strong>, et vous retrouvez tous les mots du dictionnaire qui correspondent — ou lancez-vous sur un mot masqué à deviner.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- SAISIE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Chercher un modèle</h2>
+
+        <div class="field">
+          <label for="pattern">Modèle avec * ou _ pour les lettres manquantes</label>
+          <input type="text" id="pattern" placeholder="Ex : *o*e ou c_t" autocomplete="off" spellcheck="false" maxlength="40">
+          <p class="hint"><strong>*</strong> ou <strong>_</strong> remplace une lettre inconnue. Vous pouvez en mettre plusieurs : <code>*a*a*</code>.</p>
+        </div>
+
+        <div class="field">
+          <label for="minlen">Longueur minimale</label>
+          <select id="minlen">
+            <option value="2">2 lettres et plus</option>
+            <option value="3" selected>3 lettres et plus</option>
+            <option value="4">4 lettres et plus</option>
+            <option value="5">5 lettres et plus</option>
+            <option value="6">6 lettres et plus</option>
+          </select>
+        </div>
+
+        <button class="btn" id="go" type="button">Trouver les mots →</button>
+        <button class="btn secondary" id="clear" type="button" style="margin-top:10px">Effacer</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Les mots correspondants s'afficheront ici 👇</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="count">0</div>
+            <div class="cup" id="countLabel">mots trouvés</div>
+            <p class="sub" id="resultSub"></p>
+          </div>
+        </div>
+        <div id="words" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOT ALÉATOIRE -->
+  <section class="block">
+    <div class="card">
+      <h2>Mot aléatoire à trous</h2>
+      <p>Un mot de 6 lettres ou plus est tiré au hasard dans le dictionnaire : environ <strong>40 % de ses lettres sont masquées</strong>. Tentez de le reconstituer, puis révélez la solution.</p>
+
+      <div class="result" style="margin-top:18px">
+        <div class="size" id="masked" style="font-size:2.4rem;letter-spacing:6px">— — — —</div>
+        <p class="sub" id="maskedInfo">Cliquez sur « Nouveau mot » pour commencer.</p>
+        <div class="equivalences">
+          <span class="eq">Lettres visibles<b id="visible">0</b></span>
+          <span class="eq">Lettres masquées<b id="hidden">0</b></span>
+          <span class="eq">Longueur<b id="mlen">0</b></span>
+        </div>
+      </div>
+
+      <div id="revealBox" style="display:none;margin-top:16px">
+        <div class="notice">✅ Le mot était : <strong id="answer"></strong> — <span id="answerInfo"></span></div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="newWord" type="button" style="flex:1;min-width:200px">Nouveau mot →</button>
+        <button class="btn secondary" id="reveal" type="button" style="flex:1;min-width:200px" disabled>Tout révéler</button>
+      </div>
+      <p class="hint" style="margin-top:10px;text-align:center">💡 Écrivez d'abord votre hypothèse sur un papier : c'est plus sportif !</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="card">
+      <h2>Comment jouer aux mots à trous ?</h2>
+      <p>Le principe est celui des <strong>mots fléchés</strong> des magazines : on vous donne un mot dont certaines lettres ont disparu, et vous devez le reconstituer. Dans notre modèle, chaque lettre inconnue est notée <strong>*</strong> ou <strong>_</strong> — les deux signes sont équivalents et chacun représente <strong>une seule lettre</strong>. Ainsi <code>c_t</code> renverra « cat », « cot », « cut », « cet »… et vous pouvez multiplier les jokers pour aller plus loin : <code>*a*a*</code> contient « maman », « radar », « canal », « tabac », « nanas ».</p>
+      <p>L'outil parcourt le dictionnaire de 35 000 mots et ne conserve que ceux dont la <strong>longueur et les lettres connues correspondent exactement</strong> au modèle. Vous pouvez combiner la recherche avec la longueur minimale pour affiner les résultats, et utiliser le <a href="index.html">déchiffreur d'anagrammes</a> si vous cherchez plutôt tous les mots composables avec un jeu de lettres.</p>
+      <div class="notice">💡 <strong>Astuce :</strong> commencez toujours par les mots les plus courts (3-4 lettres) : ils vous donnent les lettres les plus fréquentes du français (E, A, S, T, N) et font souvent basculer le reste.</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="tools-cards">
+      <a class="tool-card" href="index.html">
+        <div class="ico">🔍</div>
+        <h3>Déchiffreur d'anagrammes</h3>
+        <p>Tous les mots formables avec vos lettres, avec leur score.</p>
+      </a>
+      <a class="tool-card" href="score-lettres.html">
+        <div class="ico">🔢</div>
+        <h3>Score Scrabble</h3>
+        <p>Détail des points d'un mot, lettre par lettre.</p>
+      </a>
+      <a class="tool-card" href="mots-croises.html">
+        <div class="ico">🧩</div>
+        <h3>Mots croisés</h3>
+        <p>5 définitions au hasard, notez-vous sur 5.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Anagramme.fr — outil gratuit et indépendant pour explorer les mots français. Vos lettres ne quittent jamais votre appareil : tout est calculé dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Déchiffreur d'anagrammes</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Anagramme.fr — Tous droits réservés · Scores indicatifs, conformes aux valeurs du Scrabble® français.</div>
+</footer>
+
+<script src="dictionnaire.js"></script>
+<script>
+(function(){
+  function norm(s){
+    return String(s).toLowerCase()
+      .replace(/œ/g,"oe").replace(/æ/g,"ae")
+      .replace(/[éèêë]/g,"e")
+      .replace(/[àâ]/g,"a")
+      .replace(/[îï]/g,"i")
+      .replace(/[ô]/g,"o")
+      .replace(/[ùûü]/g,"u")
+      .replace(/ç/g,"c")
+      .replace(/[^a-z]/g,"");
+  }
+  function normPattern(s){
+    return String(s).toLowerCase()
+      .replace(/œ/g,"oe").replace(/æ/g,"ae")
+      .replace(/[éèêë]/g,"e")
+      .replace(/[àâ]/g,"a")
+      .replace(/[îï]/g,"i")
+      .replace(/[ô]/g,"o")
+      .replace(/[ùûü]/g,"u")
+      .replace(/ç/g,"c")
+      .replace(/_/g,"*")
+      .replace(/[^a-z*]/g,"");
+  }
+  function esc(t){
+    return String(t).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+    });
+  }
+
+  var DICO = (window.DICO_FR || []).map(norm).filter(function(w){ return w.length >= 2; });
+
+  function search(pattern, minLen){
+    var p = normPattern(pattern);
+    if(!p || p.indexOf("*") < 0 && p.length < minLen) { /* rien */ }
+    if(!p) return [];
+    var re;
+    try {
+      re = new RegExp("^" + p.split("*").map(function(seg){
+        return seg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }).join("[a-z]") + "$");
+    } catch(e){ return []; }
+    var out = [];
+    for(var i = 0; i < DICO.length; i++){
+      var w = DICO[i];
+      if(w.length < Math.max(minLen, p.replace(/\*/g, "").length)) continue;
+      if(re.test(w)) out.push(w);
+    }
+    out.sort(function(a, b){ return b.length - a.length || (a < b ? -1 : 1); });
+    return out;
+  }
+
+  function render(){
+    var pat = document.getElementById("pattern").value;
+    var minLen = parseInt(document.getElementById("minlen").value, 10);
+    var res = search(pat, minLen);
+
+    if(!normPattern(pat)){
+      document.getElementById("placeholder").style.display = "block";
+      document.getElementById("resultBody").style.display = "none";
+      document.getElementById("words").innerHTML = "";
+      return;
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("count").textContent = res.length;
+    document.getElementById("countLabel").textContent = res.length > 1 ? "mots trouvés" : "mot trouvé";
+    document.getElementById("resultSub").textContent = "Modèle « " + normPattern(pat) + " » · " + minLen + " lettres et plus";
+
+    var box = document.getElementById("words");
+    if(!res.length){
+      box.innerHTML = '<p class="placeholder">Aucun mot ne correspond à ce modèle. Essayez autre chose !</p>';
+      return;
+    }
+    var html = "";
+    for(var i = 0; i < res.length; i++){
+      html += '<span style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.95rem;white-space:nowrap"><b>' + esc(res[i]) + '</b></span>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ---------- MOT ALÉATOIRE À TROUS ---------- */
+  var current = "";
+
+  function newMaskedWord(){
+    var pool = [];
+    // on ne puise que dans les 10 000 mots les plus courants (le dictionnaire contient des noms propres en fin de liste)
+    var limit = Math.min(10000, DICO.length);
+    for(var i = 0; i < limit; i++){
+      var w = DICO[i];
+      if(w.length >= 6 && w.length <= 10 && /^[a-z]+$/.test(w)) pool.push(w);
+    }
+    if(!pool.length) return;
+    current = pool[Math.floor(Math.random() * pool.length)];
+
+    // masque ~40% des lettres (au moins 1, au moins 2 visibles)
+    var chars = current.split("");
+    var toMask = Math.max(1, Math.round(chars.length * 0.4));
+    var idx = [];
+    for(var j = 0; j < chars.length; j++) idx.push(j);
+    for(var k = idx.length - 1; k > 0; k--){
+      var r = Math.floor(Math.random() * (k + 1));
+      var tmp = idx[k]; idx[k] = idx[r]; idx[r] = tmp;
+    }
+    var maskedCount = Math.min(toMask, chars.length - 2);
+    var shown = chars.slice();
+    for(var m = 0; m < maskedCount; m++) shown[idx[m]] = "_";
+
+    document.getElementById("masked").textContent = shown.join(" ");
+    document.getElementById("maskedInfo").textContent = "Reconstituez le mot affiché ci-dessus.";
+    document.getElementById("visible").textContent = chars.length - maskedCount;
+    document.getElementById("hidden").textContent = maskedCount;
+    document.getElementById("mlen").textContent = chars.length;
+    document.getElementById("revealBox").style.display = "none";
+    document.getElementById("reveal").disabled = false;
+  }
+
+  function reveal(){
+    if(!current) return;
+    document.getElementById("masked").textContent = current.split("").join(" ");
+    document.getElementById("answer").textContent = current;
+    document.getElementById("answerInfo").textContent = current.length + " lettres";
+    document.getElementById("revealBox").style.display = "block";
+    document.getElementById("reveal").disabled = true;
+  }
+
+  document.getElementById("go").addEventListener("click", render);
+  document.getElementById("clear").addEventListener("click", function(){
+    document.getElementById("pattern").value = "";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("words").innerHTML = "";
+    document.getElementById("pattern").focus();
+  });
+  document.getElementById("pattern").addEventListener("keydown", function(e){
+    if(e.key === "Enter") render();
+  });
+  document.getElementById("minlen").addEventListener("change", render);
+  document.getElementById("newWord").addEventListener("click", newMaskedWord);
+  document.getElementById("reveal").addEventListener("click", reveal);
+})();
+</script>
+
+</body>
+</html>

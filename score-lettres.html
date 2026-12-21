@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Score Scrabble d'un Mot : Détail des Points par Lettre</title>
+<meta name="description" content="Calculez le score Scrabble exact de n'importe quel mot : nombre de lettres, fréquence de chaque lettre, valeur × quantité, voyelles et consonnes. Accents et ponctuation gérés.">
+<link rel="canonical" href="https://gaffari6.github.io/anagramme-francais/score-lettres.html">
+<meta property="og:title" content="Calculateur de Score Scrabble par Mot">
+<meta property="og:description" content="Score détaillé lettre par lettre, fréquences, voyelles/consonnes. Gratuit et hors ligne.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Score Scrabble d'un mot",
+  "url":"https://gaffari6.github.io/anagramme-francais/score-lettres.html",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧩</span> Anagramme.fr</a>
+    <nav class="main">
+      <a href="index.html">Déchiffreur</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Score Scrabble</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Score <em>Scrabble</em> d'un Mot</h1>
+    <p class="lead">Tapez un mot : obtenez son nombre de lettres, la fréquence de chaque lettre, le détail des points (valeur × quantité) et le décompte voyelles / consonnes.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- SAISIE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre mot</h2>
+
+        <div class="field">
+          <label for="word">Mot à évaluer</label>
+          <input type="text" id="word" placeholder="Ex : anagramme" autocomplete="off" spellcheck="false" maxlength="60">
+          <p class="hint">Les accents, espaces et signes de ponctuation sont ignorés : « café, » compte comme « cafe ».</p>
+        </div>
+
+        <button class="btn" id="go" type="button">Calculer le score →</button>
+        <button class="btn secondary" id="clear" type="button" style="margin-top:10px">Effacer</button>
+
+        <p class="hint" style="margin-top:16px">💡 Valeurs : K, W, X, Y, Z = 10 · J, Q = 8 · F, H, V = 4 · B, C, P = 3 · D, G, M = 2 · les autres = 1.</p>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Le score s'affichera ici 👇<br>Saisissez un mot puis cliquez sur « Calculer le score ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="total">0</div>
+            <div class="cup">points Scrabble</div>
+            <p class="sub" id="stats"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div id="tableWrap" style="display:none;margin-top:16px;overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>Lettre</th><th>Fréquence</th><th>Valeur</th><th>Sous-total</th></tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">⚠️ Ce score est le total brut du mot : bonus de mot complet, de mot à l'intersection ou pose de 7 lettres d'un coup ne sont pas appliqués.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Comment fonctionne le calcul de score ?</h2>
+      <p>Le score d'un mot au Scrabble est la somme des <strong>valeurs de chacune de ses lettres</strong>. Ce calculateur normalise d'abord votre saisie : il passe tout en minuscules, supprime les accents (é → e, ç → c, œ → oe) et ignore les espaces, apostrophes, tirets et signes de ponctuation. Chaque lettre restante est ensuite comptée, multipliée par sa valeur officielle, puis additionnée.</p>
+      <p>Par exemple, le mot <strong>anagramme</strong> contient A×3, N×1, G×1, R×1, M×2, E×1. Avec A=1, N=1, G=2, R=1, M=2, E=1, le détail est 3×1 + 1×1 + 1×2 + 1×1 + 2×2 + 1×1 = <strong>12 points</strong>. Le tableau affiche justement cette ventilation ligne par ligne, afin que vous puissiez vérifier le calcul ou réutiliser les fréquences pour construire un mot croisé.</p>
+      <h3>Un mot avec accents, ça compte ?</h3>
+      <p>En français, les jetons du Scrabble n'ont pas d'accent : « é » se joue avec un E. C'est pourquoi l'outil traite « été » et « ete » de la même manière, et pourquoi un « œ » est décomposé en O + E. La ponctuation, elle, ne vaut aucun point — seules les lettres comptent.</p>
+      <div class="notice">💡 <strong>Astuce de joueur :</strong> pour maximiser vos points, posez vos lettres rares (K, W, X, Y, Z, J, Q) sur les cases à lettre comptée ou triple, et gardez un E ou un S pour prolonger un mot déjà posé.</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="tools-cards">
+      <a class="tool-card" href="index.html">
+        <div class="ico">🔍</div>
+        <h3>Déchiffreur d'anagrammes</h3>
+        <p>Tous les mots formables avec vos lettres, avec leur score.</p>
+      </a>
+      <a class="tool-card" href="mots-trous.html">
+        <div class="ico">🔤</div>
+        <h3>Mots à trous</h3>
+        <p>Retrouvez les mots manquants à partir d'un modèle.</p>
+      </a>
+      <a class="tool-card" href="mots-croises.html">
+        <div class="ico">🧩</div>
+        <h3>Mots croisés</h3>
+        <p>5 définitions au hasard, notez-vous sur 5.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Anagramme.fr — outil gratuit et indépendant pour explorer les mots français. Vos lettres ne quittent jamais votre appareil : tout est calculé dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Déchiffreur d'anagrammes</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Anagramme.fr — Tous droits réservés · Scores indicatifs, conformes aux valeurs du Scrabble® français.</div>
+</footer>
+
+<script>
+(function(){
+  var VAL = {a:1,b:3,c:3,d:2,e:1,f:4,g:2,h:4,i:1,j:8,k:10,l:1,m:2,n:1,o:1,p:3,q:8,r:1,s:1,t:1,u:1,v:4,w:10,x:10,y:10,z:10};
+  var VOY = "aeiouy";
+
+  function norm(s){
+    return String(s).toLowerCase()
+      .replace(/œ/g,"oe").replace(/æ/g,"ae")
+      .replace(/[éèêë]/g,"e")
+      .replace(/[àâ]/g,"a")
+      .replace(/[îï]/g,"i")
+      .replace(/[ô]/g,"o")
+      .replace(/[ùûü]/g,"u")
+      .replace(/ç/g,"c")
+      .replace(/[^a-z]/g,"");
+  }
+
+  function esc(t){
+    return String(t).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+    });
+  }
+
+  function render(){
+    var raw = document.getElementById("word").value;
+    var w = norm(raw);
+
+    if(!w){
+      document.getElementById("placeholder").style.display = "block";
+      document.getElementById("resultBody").style.display = "none";
+      document.getElementById("tableWrap").style.display = "none";
+      return;
+    }
+
+    var freq = {}, total = 0, voy = 0, cons = 0;
+    for(var i = 0; i < w.length; i++){
+      var c = w[i];
+      freq[c] = (freq[c] || 0) + 1;
+      if(VOY.indexOf(c) >= 0) voy++; else cons++;
+    }
+
+    var rows = "", letters = Object.keys(freq).sort();
+    for(var j = 0; j < letters.length; j++){
+      var L = letters[j], n = freq[L], v = VAL[L] || 0;
+      total += n * v;
+      rows += "<tr><td><b>" + L.toUpperCase() + "</b></td><td>" + n + "</td><td>" + v + "</td><td><b>" + (n * v) + "</b></td></tr>";
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("total").textContent = total;
+    document.getElementById("stats").textContent =
+      "\"" + w + "\" · " + w.length + " lettre" + (w.length > 1 ? "s" : "") +
+      " · " + voy + " voyelle" + (voy > 1 ? "s" : "") + " · " + cons + " consonne" + (cons > 1 ? "s" : "");
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Lettres<b>' + w.length + '</b></div>' +
+      '<div class="eq">Voyelles<b>' + voy + '</b></div>' +
+      '<div class="eq">Consonnes<b>' + cons + '</b></div>' +
+      '<div class="eq">Lettres distinctes<b>' + letters.length + '</b></div>';
+    document.getElementById("tbody").innerHTML = rows;
+    document.getElementById("tableWrap").style.display = "block";
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("go").addEventListener("click", render);
+  document.getElementById("clear").addEventListener("click", function(){
+    document.getElementById("word").value = "";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("tableWrap").style.display = "none";
+    document.getElementById("word").focus();
+  });
+  document.getElementById("word").addEventListener("keydown", function(e){
+    if(e.key === "Enter") render();
+  });
+})();
+</script>
+
+</body>
+</html>

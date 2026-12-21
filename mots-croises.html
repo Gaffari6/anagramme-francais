@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mots Croisés : 5 Définitions au Hasard à Deviner</title>
+<meta name="description" content="Jeu de mots croisés gratuit : 5 définitions tirées au hasard parmi plus de 200, devinez les mots, notez-vous sur 5, nouvelle série ou tout révéler.">
+<link rel="canonical" href="https://gaffari6.github.io/anagramme-francais/mots-croises.html">
+<meta property="og:title" content="Mots Croisés en Ligne Gratuit">
+<meta property="og:description" content="5 définitions au hasard, 5 mots à deviner, note sur 5. Nouvelle série à volonté.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Mots croisés",
+  "url":"https://gaffari6.github.io/anagramme-francais/mots-croises.html",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧩</span> Anagramme.fr</a>
+    <nav class="main">
+      <a href="index.html">Déchiffreur</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Mots croisés</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Mots <em>Croisés</em> du Jour</h1>
+    <p class="lead">Cinq définitions tirées au hasard dans une base de plus de 200 mots courants. Écrivez vos réponses, validez, et notez-vous sur 5.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- GRILLE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:6px;color:var(--primary-dark)">Vos 5 définitions</h2>
+        <p class="hint" style="margin-bottom:16px">Accents facultatifs : « foret » et « forêt » sont acceptés.</p>
+
+        <div id="quiz"></div>
+
+        <button class="btn" id="validate" type="button" style="margin-top:8px">Valider mes réponses →</button>
+        <div style="display:flex;gap:12px;margin-top:10px">
+          <button class="btn secondary" id="newSeries" type="button" style="flex:1">Nouvelle série</button>
+          <button class="btn secondary" id="revealAll" type="button" style="flex:1">Tout révéler</button>
+        </div>
+      </div>
+
+      <!-- SCORE -->
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre score s'affichera ici 👇<br>Répondez aux 5 définitions puis cliquez sur « Valider ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="score">0/5</div>
+            <div class="cup" id="scoreLabel">bonne réponse</div>
+            <p class="sub" id="scoreSub"></p>
+          </div>
+        </div>
+
+        <div id="detail" style="margin-top:16px"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Astuce : le nombre de lettres est indiqué pour chaque définition — servez-vous-en !</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Comment jouer aux mots croisés ?</h2>
+      <p>Chaque ligne est une <strong>définition courte</strong> : écrivez le mot qu'elle désigne dans le champ correspondant, puis validez. Les réponses sont comparées après <strong>normalisation</strong> : on ignore les majuscules, les accents et la ponctuation, donc « Ete », « été » ou « ÉTÉ » valent exactement la même chose. Une seule définition correspond à un mot précis — méfiez-vous des définitions qui pourraient décrire plusieurs mots !</p>
+      <p>Le score est noté sur 5. Vous pouvez lancer une <strong>nouvelle série</strong> à tout moment (5 nouvelles définitions tirées au hasard parmi plus de 200), ou cliquer sur <strong>tout révéler</strong> pour afficher toutes les solutions. Les définitions couvrent le vocabulaire courant : animaux, nourriture, nature, ville, école, sports, couleurs, métiers et verbes du quotidien — un excellent entraînement pour les jeux de lettres, les mots fléchés et les concours de culture générale.</p>
+      <div class="notice">💡 <strong>Astuce :</strong> lisez d'abord les 5 définitions : celles que vous savez d'emblée vous donnent des lettres et de la confiance pour les plus difficiles.</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="tools-cards">
+      <a class="tool-card" href="index.html">
+        <div class="ico">🔍</div>
+        <h3>Déchiffreur d'anagrammes</h3>
+        <p>Tous les mots formables avec vos lettres, avec leur score.</p>
+      </a>
+      <a class="tool-card" href="score-lettres.html">
+        <div class="ico">🔢</div>
+        <h3>Score Scrabble</h3>
+        <p>Détail des points d'un mot, lettre par lettre.</p>
+      </a>
+      <a class="tool-card" href="mots-trous.html">
+        <div class="ico">🔤</div>
+        <h3>Mots à trous</h3>
+        <p>Retrouvez les lettres manquantes d'un modèle.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Anagramme.fr — outil gratuit et indépendant pour explorer les mots français. Vos lettres ne quittent jamais votre appareil : tout est calculé dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Déchiffreur d'anagrammes</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Anagramme.fr — Tous droits réservés · Scores indicatifs, conformes aux valeurs du Scrabble® français.</div>
+</footer>
+
+<script src="dictionnaire.js"></script>
+<script>
+(function(){
+  // Base de definitions : [mot, definition courte]
+  var BASE = [
+    ["chat","Petit félin domestique qui ronronne"],
+    ["chien","Animal de compagnie qui aboie"],
+    ["oiseau","Créature à plumes qui vole dans le ciel"],
+    ["poisson","Animal qui respire sous l'eau"],
+    ["cheval","Grand animal de selle qui galope"],
+    ["vache","Animal laitier qui fait meuh"],
+    ["mouton","Animal à la laine qui bêle"],
+    ["lapin","Petit mammifère à longues oreilles"],
+    ["souris","Petit rongeur, ou périphérique d'ordinateur"],
+    ["renard","Canidé rusé à la queue touffue"],
+    ["loup","Grand canidé qui hurle à la lune"],
+    ["ours","Gros mammifère qui hiberne l'hiver"],
+    ["lion","Roi des animaux, il a une crinière"],
+    ["tigre","Fauve orange à rayures noires"],
+    ["singe","Primate qui grimpe aux arbres"],
+    ["crapaud","Grenouille terrestre à la peau verruqueuse"],
+    ["abeille","Insecte qui produit le miel"],
+    ["fourmi","Petit insecte qui vit en colonie"],
+    ["poule","Oiseau de basse-cour qui pond des œufs"],
+    ["cochon","Animal de ferme à la truffe rose"],
+    ["poussin","Jeune oiseau tout jaune"],
+    ["cygne","Oiseau aquatique au long cou blanc"],
+    ["dauphin","Cétacé intelligent qui saute hors de l'eau"],
+    ["baleine","Plus grand mammifère de la planète"],
+    ["requin","Prédateur marin à dents pointues"],
+    ["peluche","Jouet en tissu tout doux que l'on serre"],
+    ["cerf","Animal sauvage qui porte de grands bois"],
+    ["sanglier","Porce sauvage à défenses sortantes"],
+    ["pain","Aliment cuit à base de farine qui accompagne les repas"],
+    ["fromage","Produit laitier qui peut sentir fort"],
+    ["beurre","Matière grasse tartinable sur le pain"],
+    ["lait","Boisson blanche que donne la vache"],
+    ["viande","Chair animale que l'on mange"],
+    ["pomme","Rond fruit rouge ou vert du verger"],
+    ["banane","Fruit jaune un peu courbé"],
+    ["fraise","Petit fruit rouge très parfumé"],
+    ["cerise","Petit fruit rouge avec un noyau"],
+    ["orange","Agrume rond et juteux à la peau épaisse"],
+    ["citron","Agrume jaune très acide"],
+    ["raisin","Petit fruit vert ou noir qui pousse en grappes"],
+    ["salade","Légume vert croquant en feuilles"],
+    ["carotte","Légume orange que les lapins adorent"],
+    ["tomate","Rond fruit rouge des sauces et des salades"],
+    ["oignon","Légume qui fait pleurer quand on le coupe"],
+    ["patate","Petit tubercule à la peau épaisse"],
+    ["haricot","Légumineuse verte ou blanche"],
+    ["lentille","Petit légume rond orangé"],
+    ["riz","Céréale blanche des assiettes du monde entier"],
+    ["sucre","Poudre blanche qui adoucit le café"],
+    ["sel","Condiment blanc qui fait piquer les lèvres"],
+    ["poivre","Épice noire qui fait éternuer"],
+    ["miel","Substance sucrée fabriquée par les abeilles"],
+    ["confiture","Fruits cuits au sucre, à tartiner"],
+    ["soupe","Plat liquide chaud à la cuillère"],
+    ["galette","Rond pain plat cuit à la poêle"],
+    ["pizza","Gâteau rond garni venu d'Italie"],
+    ["burger","Sandwich avec un steak haché"],
+    ["frites","Bâtonnets de pommes de terre frits"],
+    ["yaourt","Produit laitier onctueux au dessert"],
+    ["oeuf","Ce que pond la poule"],
+    ["tete","Elle abrite le cerveau"],
+    ["main","Elle saisit et elle tape"],
+    ["oeil","On voit le monde avec"],
+    ["bouche","Elle mange, elle boit, elle parle"],
+    ["nez","Il sent les parfums et les odeurs"],
+    ["oreille","Elle reçoit les sons autour de nous"],
+    ["cheveux","Ils poussent sur le haut de la tête"],
+    ["doigt","Il pointe, il touche, il est à la main"],
+    ["bras","Il porte les sacs de courses"],
+    ["jambe","Elle marche, elle court, elle saute"],
+    ["coeur","Il bat dans la poitrine"],
+    ["pied","Il est au bout de la jambe et marche au sol"],
+    ["dent","Elle mastique, on en a trente-deux"],
+    ["langue","Elle goûte les aliments et prononce les mots"],
+    ["ventre","Il garde le repas après la bouche"],
+    ["cheville","Elle relie le pied à la jambe"],
+    ["genou","Il plie la jambe pour s'asseoir"],
+    ["soleil","Il brille au ciel pendant la journée"],
+    ["lune","Elle éclaire la nuit et change de forme"],
+    ["mer","Grande étendue d'eau salée"],
+    ["riviere","Elle coule entre ses deux berges jusqu'à la mer"],
+    ["montagne","Elle domine la plaine, on y grimpe"],
+    ["arbre","Il donne des feuilles, de l'ombre et des fruits"],
+    ["fleur","Elle pousse dans les jardins et sent bon"],
+    ["herbe","Elle est verte et la vache la broute"],
+    ["roche","Morceau dur de l'écorce terrestre"],
+    ["pierre","Elle sert à bâtir les murs"],
+    ["nuage","Il flotte dans le ciel et annonce la pluie"],
+    ["pluie","Elle tombe des nuages"],
+    ["neige","Elle tombe blanche et froide en hiver"],
+    ["vent","Il souffle et fait voler les feuilles"],
+    ["orage","Pluie violente avec des éclairs"],
+    ["foudre","L'éclair qui frappe dans l'orage"],
+    ["foret","Grande étendue d'arbres sauvages"],
+    ["champ","Grand terrain où poussent les céréales"],
+    ["plage","Le sable qui borde la mer"],
+    ["ile","Territoire entouré d'eau sur tout son pourtour"],
+    ["volcan","Il crache de la lave et des cendres"],
+    ["caverne","Grande grotte sombre sous la terre"],
+    ["terre","Planète bleue que nous habitons"],
+    ["eau","On en boit, elle est liquide et transparente"],
+    ["ville","Elle a des rues, des immeubles et des commerces"],
+    ["maison","On y habite avec sa famille"],
+    ["rue","Voie bordée d'immeubles où l'on marche"],
+    ["voiture","Elle roule sur quatre roues"],
+    ["train","Il circule sur des rails"],
+    ["avion","Il vole haut dans le ciel"],
+    ["velo","Il a deux roues et des pédales"],
+    ["bateau","Il navigue sur la mer ou la rivière"],
+    ["metro","Train souterrain de la grande ville"],
+    ["bus","Grand véhicule qui transporte les passagers"],
+    ["camion","Gros véhicule de marchandises"],
+    ["moto","Deux roues et un moteur très bruyant"],
+    ["pont","Il enjambe une rivière ou une route"],
+    ["gare","Là où le train s'arrête"],
+    ["aeroport","Là où les avions décollent et atterrissent"],
+    ["magasin","On y achète des produits"],
+    ["ecole","On y apprend à lire, écrire et compter"],
+    ["livre","On y lit des histoires"],
+    ["cahier","On y écrit avec un stylo ou un crayon"],
+    ["stylo","Il écrit à l'encre bleue ou noire"],
+    ["crayon","Il écrit et se taille avec un taille-crayon"],
+    ["prof","Il enseigne devant la classe"],
+    ["classe","Elle réunit les élèves et le tableau"],
+    ["sablier","Il mesure le temps, le sable y coule"],
+    ["examen","On y évalue les connaissances"],
+    ["note","Elle sanctionne un contrôle ou un devoir"],
+    ["bureau","Meuble où l'on travaille assis"],
+    ["metier","Il permet de gagner sa vie"],
+    ["argent","Il paie les achats et brille dans les mains"],
+    ["patron","Il dirige l'entreprise"],
+    ["ouvrier","Il travaille de ses mains"],
+    ["temps","Il passe et on le mesure avec une horloge"],
+    ["jour","Du lever au coucher du soleil"],
+    ["annee","Douze mois, elle compte 365 jours"],
+    ["heure","Soixante minutes"],
+    ["minute","Soixante secondes"],
+    ["seconde","Soixante d'entre elles font une minute"],
+    ["saison","Il y en a quatre dans l'année"],
+    ["hiver","La saison froide et blanche"],
+    ["ete","La saison chaude et ensoleillée"],
+    ["printemps","La saison où les fleurs s'ouvrent"],
+    ["automne","La saison où les feuilles tombent"],
+    ["matin","Il vient juste après le réveil"],
+    ["soir","Il vient après le coucher du soleil"],
+    ["midi","Douze heures, l'heure du déjeuner"],
+    ["minuit","Douze heures de la nuit"],
+    ["sport","Il entretient le corps et la santé"],
+    ["foot","Sport où l'on frappe le ballon dans un but"],
+    ["tennis","Sport à la raquette sur un court"],
+    ["natation","On y pratique tous les nages"],
+    ["course","On y court le plus vite possible"],
+    ["ballon","Il sert à marquer des buts"],
+    ["but","L'objectif que le joueur de foot cherche à marquer"],
+    ["joueur","Il pratique un sport ou un jeu"],
+    ["jeu","On s'amuse avec lui"],
+    ["puzzle","Pièces à assembler pour former une image"],
+    ["marelle","Jeu de rue où l'on saute dans les cases"],
+    ["boussole","Instrument qui indique toujours le nord"],
+    ["musique","On l'écoute, on la danse, on la fredonne"],
+    ["chanson","Elle a des paroles et un refrain"],
+    ["guitare","Instrument de musique à six cordes"],
+    ["piano","Instrument à touches noires et blanches"],
+    ["violon","Instrument à quatre cordes qu'on joue à l'archet"],
+    ["tambour","Instrument que l'on frappe des deux mains"],
+    ["danse","On y bouge au rythme de la musique"],
+    ["film","On le regarde au cinéma ou à la télévision"],
+    ["peintre","Il compose ses œuvres avec des couleurs"],
+    ["photo","Il cadre, il déclenche, il garde le souvenir"],
+    ["rouge","Couleur du sang et des cerises mûres"],
+    ["bleu","Couleur de la mer et du ciel sans nuages"],
+    ["vert","Couleur de l'herbe au printemps"],
+    ["jaune","Couleur du soleil et des bananes"],
+    ["noir","Couleur de la nuit sans lune"],
+    ["blanc","Couleur de la neige fraîche"],
+    ["rose","Couleur des fleurs du jardin"],
+    ["violet","Couleur entre le bleu et le rouge"],
+    ["gris","Couleur des nuages d'orage"],
+    ["marron","Couleur de la terre et du chocolat"],
+    ["jumelles","Deux tubes jumelés pour voir de loin"],
+    ["chemise","On la porte au bouton, souvent au bureau"],
+    ["pantalon","Il couvre les deux jambes"],
+    ["robe","Vêtement porté par les femmes"],
+    ["chaussure","On la met aux pieds pour marcher"],
+    ["chapeau","Il protège la tête du soleil"],
+    ["manteau","Il se met par-dessus en hiver"],
+    ["gant","Il protège les mains du froid"],
+    ["brouillon","Feuille où l'on écrit une première version"],
+    ["chaud","On transpire quand il fait trop"],
+    ["froid","On grelotte quand il fait"],
+    ["cuisine","On y prépare les repas"],
+    ["table","On y pose les assiettes pour manger"],
+    ["chaise","On s'y assoit pour se mettre à table"],
+    ["lit","On y dort toute la nuit"],
+    ["porte","Elle ferme la maison ou la chambre"],
+    ["fenetre","Elle laisse entrer la lumière du jour"],
+    ["lampe","Elle éclaire la pièce le soir"],
+    ["radio","Elle diffuse des émissions et de la musique"],
+    ["frigo","Il garde les aliments au froid"],
+    ["balai","Il balaie le sol de la maison"],
+    ["seau","On y met de l'eau pour nettoyer"],
+    ["aimer","Éprouver de l'affection pour quelqu'un"],
+    ["courir","Se déplacer rapidement sur ses jambes"],
+    ["manger","Mettre de la nourriture dans sa bouche"],
+    ["boire","Avaler un liquide comme de l'eau"],
+    ["dormir","Passer la nuit en sommeil"],
+    ["lire","Déchiffrer les mots d'un livre"],
+    ["ecrire","Tracer des lettres sur une feuille"],
+    ["parler","Prononcer des mots pour se faire comprendre"],
+    ["chanter","Émettre des notes avec sa voix"],
+    ["rire","Éclater de joie, on en a besoin pour vivre"],
+    ["sourire","Afficher un petit rire sur le visage"],
+    ["tomber","Chuter vers le sol"],
+    ["sauter","S'élever en l'air"],
+    ["nager","Se déplacer dans l'eau"],
+    ["voler","S'envoler dans le ciel comme un oiseau"],
+    ["payer","Donner de l'argent en échange d'un achat"],
+    ["porter","Tenir quelque chose dans les bras"],
+    ["jouer","S'amuser avec un jeu ou un sport"],
+    ["famille","Papa, maman et les enfants"],
+    ["ami","On partage des secrets et des jeux avec lui"],
+    ["soeur","Fille de vos parents, avec la même mère"],
+    ["mere","C'est elle qui vous a mis au monde"],
+    ["pere","C'est lui, le mari de maman"],
+    ["enfant","Il est jeune et il aime jouer"],
+    ["voisin","Il habite juste à côté de chez vous"],
+    ["jardin","On y plante des fleurs et des légumes"],
+    ["cadeau","On l'offre pour un anniversaire"],
+    ["fete","On la célèbre avec des amis et de la musique"],
+    ["bougie","Elle brûle sur le gâteau d'anniversaire"],
+    ["carte","Elle indique les routes, ou on l'envoie pour les vœux"],
+    ["message","On le lit sur un téléphone"],
+    ["numero","Il sert à composer le téléphone"],
+    ["question","Elle attend une réponse"],
+    ["reponse","C'est ce que l'on donne à une question"],
+    ["histoire","On la lit, on la raconte, on la retient"],
+    ["image","On la regarde, peinte ou photographiée"],
+    ["couleur","Elle peut être rouge, bleue ou verte"],
+    ["mot","Il est composé de lettres"],
+    ["lettre","Elle entre dans la composition des mots"],
+    ["syllabe","Elle regroupe des sons dans un mot"],
+    ["phrase","Elle contient un sujet et un verbe"],
+    ["verbe","Il exprime l'action dans la phrase"],
+    ["pluriel","La forme des mots quand il y en a plusieurs"],
+    ["indice","Il aide à résoudre une énigme"],
+    ["horloge","Elle indique l'heure toute la journée"],
+    ["solution","La réponse qui résout un problème"],
+    ["problème","Ce qu'il faut résoudre"],
+    ["calcul","Addition ou multiplication, c'est des maths"],
+    ["nombre","Il sert à compter et à mesurer"],
+    ["chiffre","Un, deux, trois en sont des exemples"],
+    ["addition","Ce que l'on règle au restaurant"],
+    ["tableau","Il est accroché au mur ou affiche les résultats"],
+    ["drapeau","Symbole d'un pays, il flotte au vent"],
+    ["capitale","Grande ville principale d'un pays"],
+    ["pays","La France en est un"],
+    ["monde","La Terre entière et tous ses habitants"],
+    ["liberte","Le droit de faire ses propres choix"],
+    ["paix","L'absence de guerre"],
+    ["guerre","L'opposé de la paix"],
+    ["justice","Elle juge et condamne les coupables"],
+    ["police","Elle poursuit les malfaiteurs"],
+    ["pompier","Il éteint les incendies"],
+    ["medecin","Il soigne les malades"],
+    ["infirmier","Il soigne les patients à l'hôpital"],
+    ["soldat","Il défend son pays"],
+    ["cuisinier","Il prépare les repas dans un restaurant"]
+  ];
+
+  function norm(s){
+    return String(s).toLowerCase()
+      .replace(/œ/g,"oe").replace(/æ/g,"ae")
+      .replace(/[éèêë]/g,"e")
+      .replace(/[àâ]/g,"a")
+      .replace(/[îï]/g,"i")
+      .replace(/[ô]/g,"o")
+      .replace(/[ùûü]/g,"u")
+      .replace(/ç/g,"c")
+      .replace(/[^a-z]/g,"");
+  }
+  function esc(t){
+    return String(t).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+    });
+  }
+
+  var DICO_SET = {};
+  (window.DICO_FR || []).forEach(function(w){ DICO_SET[norm(w)] = 1; });
+
+  // Base filtree : on ne garde que les mots presents dans le dictionnaire
+  var POOL = BASE.filter(function(p){ return DICO_SET[norm(p[0])] && norm(p[0]).length >= 3 && norm(p[0]).length <= 9; });
+
+  var serie = [];
+  var validated = false;
+
+  function pickSerie(){
+    var used = {}, out = [];
+    var tries = 0;
+    while(out.length < 5 && tries < 5000){
+      tries++;
+      var p = POOL[Math.floor(Math.random() * POOL.length)];
+      if(!p || used[p[0]]) continue;
+      used[p[0]] = 1;
+      out.push(p);
+    }
+    return out;
+  }
+
+  function renderSerie(){
+    serie = pickSerie();
+    validated = false;
+    var html = "";
+    for(var i = 0; i < serie.length; i++){
+      html += '<div class="field">' +
+        '<label for="a' + i + '">' + (i + 1) + '. ' + esc(serie[i][1]) + ' <span style="color:var(--muted);font-weight:400">(' + norm(serie[i][0]).length + ' lettres)</span></label>' +
+        '<input type="text" id="a' + i + '" autocomplete="off" spellcheck="false" placeholder="Votre réponse">' +
+        '<p class="hint" id="h' + i + '" style="display:none"></p>' +
+        '</div>';
+    }
+    document.getElementById("quiz").innerHTML = html;
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("detail").innerHTML = "";
+  }
+
+  function validate(){
+    if(!serie.length) return;
+    validated = true;
+    var score = 0;
+    var detail = "";
+    for(var i = 0; i < serie.length; i++){
+      var input = norm(document.getElementById("a" + i).value);
+      var answer = norm(serie[i][0]);
+      var ok = input !== "" && input === answer;
+      if(ok) score++;
+      var h = document.getElementById("h" + i);
+      h.style.display = "block";
+      if(ok){
+        h.style.color = "#0b8a4b";
+        h.textContent = "✅ Correct !";
+      } else {
+        h.style.color = "#c62828";
+        h.textContent = input === "" ? "❌ Sans réponse — c'était « " + answer + " »" : "❌ C'était « " + answer + " »";
+      }
+      detail += '<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:.93rem">' +
+        '<span style="color:var(--muted)">' + esc(serie[i][1]) + '</span>' +
+        '<b style="color:' + (ok ? "#0b8a4b" : "#c62828") + '">' + (ok ? "✅" : "❌") + ' ' + esc(answer) + '</b></div>';
+    }
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("score").textContent = score + "/5";
+    document.getElementById("scoreLabel").textContent = score > 1 ? "bonnes réponses" : "bonne réponse";
+    document.getElementById("scoreSub").textContent =
+      score === 5 ? "Sans faute, bravo !" :
+      score >= 3 ? "Bon score, rejouez pour améliorer." :
+      "Continuez, la prochaine série sera meilleure.";
+    document.getElementById("detail").innerHTML = detail;
+
+    if(window.innerWidth < 760){
+      document.getElementById("score").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  function revealAll(){
+    for(var i = 0; i < serie.length; i++){
+      var input = document.getElementById("a" + i);
+      if(input && !norm(input.value)) input.value = serie[i][0];
+    }
+    validate();
+  }
+
+  document.getElementById("validate").addEventListener("click", validate);
+  document.getElementById("newSeries").addEventListener("click", renderSerie);
+  document.getElementById("revealAll").addEventListener("click", revealAll);
+
+  renderSerie();
+})();
+</script>
+
+</body>
+</html>

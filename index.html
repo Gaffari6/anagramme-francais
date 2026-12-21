@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déchiffreur d'Anagrammes Français : Trouvez Tous les Mots en 1 seconde</title>
+<meta name="description" content="Saisissez vos lettres (avec joker ? ou *) et déchiffrez toutes les anagrammes possibles : mots classés par longueur, score Scrabble, filtres et tri. Gratuit, sans inscription, 35 000 mots.">
+<link rel="canonical" href="https://gaffari6.github.io/anagramme-francais/">
+<meta property="og:title" content="Déchiffreur d'Anagrammes Gratuit en Français">
+<meta property="og:description" content="Toutes les anagrammes de vos lettres, avec score Scrabble et filtres. 35 000 mots, calcul instantané dans votre navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Déchiffreur d'Anagrammes",
+  "url":"https://gaffari6.github.io/anagramme-francais/",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🧩</span> Anagramme.fr</a>
+    <nav class="main">
+      <a href="index.html">Déchiffreur</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Déchiffreur d'<em>Anagrammes</em> Français</h1>
+    <p class="lead">Vous avez un tas de lettres et un temps de reste ? Tapez-les, ajoutez un joker, et découvrez en une seconde tous les mots français que vous pouvez en former — avec leur score Scrabble.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- SAISIE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Vos lettres</h2>
+
+        <div class="field">
+          <label for="letters">Lettres à déchiffrer (2 à 15 lettres)</label>
+          <input type="text" id="letters" placeholder="Ex : etrenia? ou a,e,t,r,n,i" autocomplete="off" spellcheck="false" maxlength="40">
+          <p class="hint">Joker : <strong>?</strong> ou <strong>*</strong> = une lettre libre. Accents, espaces et ponctuation sont ignorés.</p>
+        </div>
+
+        <div class="field">
+          <label for="minlen">Longueur minimale du mot</label>
+          <select id="minlen">
+            <option value="2">2 lettres et plus</option>
+            <option value="3" selected>3 lettres et plus</option>
+            <option value="4">4 lettres et plus</option>
+            <option value="5">5 lettres et plus</option>
+            <option value="6">6 lettres et plus</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sort">Trier les résultats par</label>
+          <select id="sort">
+            <option value="len" selected>Longueur décroissante</option>
+            <option value="score">Score Scrabble</option>
+            <option value="alpha">Ordre alphabétique</option>
+          </select>
+        </div>
+
+        <button class="btn" id="go" type="button">Déchiffrer →</button>
+        <button class="btn secondary" id="clear" type="button" style="margin-top:10px">Effacer</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Vos anagrammes s'afficheront ici 👇<br>Saisissez vos lettres puis cliquez sur « Déchiffrer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="count">0</div>
+            <div class="cup" id="countLabel">mots trouvés</div>
+            <p class="sub" id="resultSub"></p>
+          </div>
+        </div>
+
+        <div id="words" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Astuce : avec 7 lettres + 1 joker, la plupart des grilles de Scrabble contiennent un mot de 6 lettres ou plus.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="score-lettres.html">
+        <div class="ico">🔢</div>
+        <h3>Score Scrabble</h3>
+        <p>Score détaillé d'un mot : valeur de chaque lettre, fréquence, voyelles et consonnes.</p>
+      </a>
+      <a class="tool-card" href="mots-trous.html">
+        <div class="ico">🔤</div>
+        <h3>Mots à trous</h3>
+        <p>Modèle du type *o*e : retrouvez tous les mots correspondants, ou un mot aléatoire à deviner.</p>
+      </a>
+      <a class="tool-card" href="mots-croises.html">
+        <div class="ico">🧩</div>
+        <h3>Mots croisés</h3>
+        <p>5 définitions tirées au hasard, 5 minutes de jeu : devinez les mots et notez-vous sur 5.</p>
+      </a>
+      <a class="tool-card" href="faq.html">
+        <div class="ico">❓</div>
+        <h3>FAQ</h3>
+        <p>Règles de l'anagramme, score Scrabble, jokers : toutes les réponses.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment utiliser ce déchiffreur d'anagrammes ?</h2>
+      <p>Tout est simple : <strong>saisissez les lettres dont vous disposez</strong> dans le champ de texte, sans vous soucier des majuscules, des accents ou des espaces — le programme les normalise automatiquement (é devient e, ç devient c, œ devient oe). Cliquez ensuite sur « Déchiffrer » et la totalité du dictionnaire français (plus de 35 000 mots, formes flexionées comprises) est parcourue en une fraction de seconde.</p>
+      <p>Un <strong>joker</strong> se note <strong>?</strong> ou <strong>*</strong> : chacun remplace exactement une lettre manquante. Si vous tapez <code>etrenia?</code>, vous obtiendrez notamment « itinéraire », « itineraire » sans accent, et tous les mots composables avec ces huit lettres. Les résultats sont classés par longueur décroissante par défaut, afin que les mots les plus longs — donc les plus précieux au Scrabble — apparaissent en premier.</p>
+
+      <h3>Comprendre le score Scrabble de chaque mot</h3>
+      <p>Chaque lettre porte une valeur : les lettres rares comme <strong>K, W, X, Y et Z valent 10 points</strong>, le J et le Q 8, tandis que les voyelles courantes (E, A, I, O, U, N, R, S, T, L) ne valent qu'1 point. Le déchiffreur affiche le score brut du mot, lettre par lettre, sans compter le joker (qui vaut 0). Utilisez le tri « Score Scrabble » pour repérer d'un coup d'œil les combinaisons les plus rentables, ou la longueur minimale pour écarter les mots de deux lettres quand vous cherchez une anagramme complète.</p>
+
+      <div class="notice">
+        ⚠️ <strong>Le dictionnaire intègre les mots courants et leurs formes flexionées</strong> (pluriels, féminins, conjugaisons fréquentes), mais pas l'ensemble du dictionnaire officiel du Scrabble ni les noms propres. Les abréviations, sigles et termes très spécialisés peuvent donc manquer.
+      </div>
+
+      <h3>Pourquoi jouer avec les anagrammes ?</h3>
+      <p>L'anagramme est un exercice classique de logique et de vocabulaire : elle entraîne la reconnaissance des motifs de lettres, la connaissance des préfixes et suffixes français (-tion, -ement, -aise, -eur), et la rapidité d'analyse. C'est aussi l'arme secrète des joueurs de Scrabble et de mots fléchés : savoir décomposer un tirage en syllabes exploitables fait gagner des dizaines de points par partie. Que vous prépariez un mot croisé, un jeu de société ou un défi entre amis, ce déchiffreur vous donne la liste exhaustive de ce qui était caché dans vos lettres.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Que signifie le joker « ? » ou « * » ?</summary>
+      <p>Chaque <strong>?</strong> ou <strong>*</strong> que vous saisissez correspond à une lettre libre : il peut remplacer n'importe quelle lettre (A à Z), sans limite de fréquence. Un joker vaut 0 point dans le score Scrabble affiché, conformément aux règles. Vous pouvez en utiliser plusieurs dans la même saisie.</p>
+    </details>
+    <details>
+      <summary>Pourquoi certains mots de mon dictionnaire n'apparaissent pas ?</summary>
+      <p>Le programme ne conserve que les mots <strong>réellement composables</strong> avec vos lettres : la fréquence de chaque lettre du mot doit être couverte par votre saisie (plus les jokers). Les noms propres, les sigles et les termes rares ne font pas partie des 35 000 entrées du dictionnaire intégré.</p>
+    </details>
+    <details>
+      <summary>Les accents sont-ils pris en compte ?</summary>
+      <p>Non, ils sont supprimés des deux côtés. Saisir « é », « è », « ê » ou « e » revient au même ; de même « ç » est traité comme « c » et « œ » comme « oe ». Vous pouvez donc taper vos lettres sans vous préoccuper de la frappe accentuée de votre clavier.</p>
+    </details>
+    <details>
+      <summary>Comment sont calculés les scores Scrabble ?</summary>
+      <p>Avec les valeurs officielles du Scrabble français : A, E, I, O, U, N, R, S, T, L = 1 ; D, G, M = 2 ; B, C, P = 3 ; F, H, V = 4 ; J, Q = 8 ; K, W, X, Y, Z = 10. Le total affiché additionne la valeur de chaque lettre du mot, une lettre couverte par un joker comptant 0.</p>
+    </details>
+    <details>
+      <summary>Puis-je utiliser ce site hors ligne ?</summary>
+      <p>Oui. Le site ne charge aucune ressource externe : le dictionnaire, le style et les scripts sont tous servis localement. Une fois la page ouverte, elle fonctionne même sans connexion Internet, sur ordinateur comme sur mobile.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Anagramme.fr — outil gratuit et indépendant pour explorer les mots français. Vos lettres ne quittent jamais votre appareil : tout est calculé dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Déchiffreur d'anagrammes</a>
+      <a href="score-lettres.html">Score Scrabble</a>
+      <a href="mots-trous.html">Mots à trous</a>
+      <a href="mots-croises.html">Mots croisés</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Anagramme.fr — Tous droits réservés · Scores indicatifs, conformes aux valeurs du Scrabble® français.</div>
+</footer>
+
+<script src="dictionnaire.js"></script>
+<script>
+(function(){
+  var VAL = {a:1,b:3,c:3,d:2,e:1,f:4,g:2,h:4,i:1,j:8,k:10,l:1,m:2,n:1,o:1,p:3,q:8,r:1,s:1,t:1,u:1,v:4,w:10,x:10,y:10,z:10};
+
+  // Normalisation : minuscules, accents retires, jokers conserves (? et *)
+  function norm(s){
+    return String(s).toLowerCase()
+      .replace(/œ/g,"oe").replace(/æ/g,"ae")
+      .replace(/[éèêë]/g,"e")
+      .replace(/[àâ]/g,"a")
+      .replace(/[îï]/g,"i")
+      .replace(/[ô]/g,"o")
+      .replace(/[ùûü]/g,"u")
+      .replace(/ç/g,"c")
+      .replace(/[^a-z?*]/g,"");
+  }
+  function normMot(s){ return norm(s).replace(/[?*]/g,""); }
+
+  // Compte les fréquences a-z ; renvoie le nombre de jokers
+  function freq(str, f){
+    var j = 0;
+    for(var i = 0; i < str.length; i++){
+      var c = str.charCodeAt(i);
+      if(c >= 97 && c <= 122) f[c - 97]++;
+      else j++;
+    }
+    return j;
+  }
+
+  var DICO = (window.DICO_FR || []).map(normMot);
+
+  function decypher(input, minLen, sortMode){
+    var s = norm(input);
+    if(!s) return {words: [], input: "", jokers: 0};
+    var avail = new Array(26);
+    for(var i = 0; i < 26; i++) avail[i] = 0;
+    var jokers = freq(s, avail);
+    var out = [];
+
+    for(var d = 0; d < DICO.length; d++){
+      var w = DICO[d];
+      if(!w || w.length < minLen || w.length > s.length) continue;
+      var wf = new Array(26);
+      for(var k = 0; k < 26; k++) wf[k] = 0;
+      freq(w, wf);
+      var needed = 0, score = 0, missing = 0;
+      for(var k2 = 0; k2 < 26; k2++){
+        var have = wf[k2];
+        if(have > avail[k2]) needed += have - avail[k2];
+        var v = VAL[String.fromCharCode(97 + k2)];
+        score += have * v;
+      }
+      if(needed > jokers) continue;
+      // les lettres couvertes par un joker valent 0
+      if(needed > 0){
+        var rest = needed;
+        for(var k3 = 25; k3 >= 0 && rest > 0; k3--){
+          var def = wf[k3] - avail[k3];
+          if(def > 0){
+            var take = def < rest ? def : rest;
+            score -= take * VAL[String.fromCharCode(97 + k3)];
+            rest -= take;
+          }
+        }
+      }
+      out.push({w: w, len: w.length, score: score});
+    }
+
+    if(sortMode === "alpha"){
+      out.sort(function(a, b){ return a.w < b.w ? -1 : a.w > b.w ? 1 : 0; });
+    } else if(sortMode === "score"){
+      out.sort(function(a, b){ return b.score - a.score || b.len - a.len || (a.w < b.w ? -1 : 1); });
+    } else {
+      out.sort(function(a, b){ return b.len - a.len || b.score - a.score || (a.w < b.w ? -1 : 1); });
+    }
+    return {words: out, input: s, jokers: jokers};
+  }
+
+  function esc(t){
+    return String(t).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+    });
+  }
+
+  function render(){
+    var input = document.getElementById("letters").value;
+    var minLen = parseInt(document.getElementById("minlen").value, 10);
+    var sortMode = document.getElementById("sort").value;
+    var res = decypher(input, minLen, sortMode);
+
+    var ph = document.getElementById("placeholder");
+    var body = document.getElementById("resultBody");
+    var words = document.getElementById("words");
+
+    if(!res.input){
+      ph.style.display = "block";
+      body.style.display = "none";
+      words.innerHTML = "";
+      return;
+    }
+
+    ph.style.display = "none";
+    body.style.display = "block";
+    document.getElementById("count").textContent = res.words.length;
+    document.getElementById("countLabel").textContent = res.words.length > 1 ? "mots trouvés" : "mot trouvé";
+
+    var lettersUsed = res.input.replace(/[?*]/g, "").length;
+    document.getElementById("resultSub").textContent =
+      lettersUsed + " lettre" + (lettersUsed > 1 ? "s" : "") +
+      (res.jokers ? " + " + res.jokers + " joker" + (res.jokers > 1 ? "s" : "") : "") +
+      " · mots de " + minLen + " lettres et plus";
+
+    if(!res.words.length){
+      words.innerHTML = '<p class="placeholder">Aucun mot avec ces lettres. Essayez d\'ajouter un joker ou de réduire la longueur minimale.</p>';
+      return;
+    }
+
+    var html = "";
+    for(var i = 0; i < res.words.length; i++){
+      var it = res.words[i];
+      html += '<span style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.95rem;white-space:nowrap"><b>' +
+        esc(it.w) + '</b> <span style="color:var(--muted);font-size:.8rem">' + it.score + '</span></span>';
+    }
+    words.innerHTML = html;
+  }
+
+  document.getElementById("go").addEventListener("click", render);
+  document.getElementById("clear").addEventListener("click", function(){
+    document.getElementById("letters").value = "";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("words").innerHTML = "";
+    document.getElementById("letters").focus();
+  });
+  document.getElementById("letters").addEventListener("keydown", function(e){
+    if(e.key === "Enter") render();
+  });
+  document.getElementById("minlen").addEventListener("change", render);
+  document.getElementById("sort").addEventListener("change", render);
+})();
+</script>
+
+</body>
+</html>
